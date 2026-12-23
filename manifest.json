@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Hide LeetCode Difficulty",
+  "version": "1.0",
+  "description": "Hides Easy, Medium and Hard labels on LeetCode.",
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
