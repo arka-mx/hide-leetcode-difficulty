@@ -1,8 +1,12 @@
-const LABEL = /^(easy|medium|med\.?|hard)$/i;
+const DIFFICULTY = /^(easy|medium|med\.?|hard)$/i;
+const RATE = /^\d{1,3}\.\d%$/;
 
-// A data attribute survives LeetCode rewriting an element's class names
 function check(el) {
-  if (el) el.toggleAttribute("data-hide-difficulty", LABEL.test(el.textContent.trim()));
+  if (!el) return;
+  const text = el.textContent.trim();
+  if (DIFFICULTY.test(text)) el.setAttribute("data-hlc", "difficulty");
+  else if (RATE.test(text)) el.setAttribute("data-hlc", "rate");
+  else el.removeAttribute("data-hlc");
 }
 
 function scan(node) {
@@ -22,3 +26,12 @@ new MutationObserver((mutations) => {
   subtree: true,
   characterData: true,
 });
+
+function apply({ difficulty = true, rate = false }) {
+  document.documentElement.setAttribute("data-hlc-difficulty", difficulty ? "on" : "off");
+  document.documentElement.setAttribute("data-hlc-rate", rate ? "on" : "off");
+}
+
+const load = () => chrome.storage.sync.get(["difficulty", "rate"]).then(apply);
+load();
+chrome.storage.onChanged.addListener(load);
