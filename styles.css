@@ -1,3 +1,4 @@
-[data-hide-difficulty] {
+html:not([data-hlc-difficulty="off"]) [data-hlc="difficulty"],
+html[data-hlc-rate="on"] [data-hlc="rate"] {
   visibility: hidden !important;
 }
